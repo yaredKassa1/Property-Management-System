@@ -111,7 +111,7 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen flex">
       {/* Header with Theme and Language Icons */}
-      <div className="fixed top-0 right-0 z-50 flex items-center gap-4 p-4">
+      <div className="fixed right-0 top-0 z-50 flex items-center gap-2 p-2 sm:gap-4 sm:p-4">
         {/* Theme Toggle */}
         <button
           onClick={toggleTheme}
@@ -216,16 +216,16 @@ export default function LoginPage() {
       </div>
 
       {/* Right Side - Login Form */}
-      <div className="w-full lg:w-1/2 flex items-center justify-center p-8 bg-gray-50">
+      <div className="flex w-full items-center justify-center bg-gray-50 p-4 pt-16 sm:p-8 sm:pt-20 lg:w-1/2">
         <div className="w-full max-w-md">
           <div className="lg:hidden flex flex-col items-center mb-8">
             <h1 className="text-2xl font-bold text-gray-800">Woldia University</h1>
             <p className="text-sm text-gray-600">Property Management System</p>
           </div>
 
-          <div className="bg-white rounded-2xl shadow-xl p-8 border border-gray-100">
+          <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-xl sm:p-8">
             <div className="mb-8">
-              <h2 className="text-3xl font-bold text-gray-800 mb-2">{t('welcome_back_login')}</h2>
+              <h2 className="mb-2 text-2xl font-bold text-gray-800 sm:text-3xl">{t('welcome_back_login')}</h2>
               <p className="text-gray-600">{t('sign_in_to_access')}</p>
             </div>
 

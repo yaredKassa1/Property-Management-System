@@ -12,9 +12,11 @@ import { useNotifications } from '@/lib/contexts';
 
 interface HeaderProps {
   user: User;
+  onMenuClick: () => void;
+  isMobileMenuOpen: boolean;
 }
 
-export function Header({ user }: HeaderProps) {
+export function Header({ user, onMenuClick, isMobileMenuOpen }: HeaderProps) {
   const router = useRouter();
   const [showProfileDropdown, setShowProfileDropdown] = useState(false);
   const [showLanguageDropdown, setShowLanguageDropdown] = useState(false);
@@ -101,28 +103,39 @@ export function Header({ user }: HeaderProps) {
   };
 
   return (
-    <header className="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-10">
-      <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <header className="sticky top-0 z-30 border-b border-gray-200 bg-white shadow-sm">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2 sm:gap-4 sm:px-6 sm:py-4">
         {/* Left: Logo and App Title */}
-        <div className="flex items-center gap-4">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-4">
+          <button
+            type="button"
+            onClick={onMenuClick}
+            className="inline-flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg text-gray-600 hover:bg-blue-50 hover:text-[#1E9FE8] md:hidden"
+            aria-label="Toggle navigation menu"
+            aria-expanded={isMobileMenuOpen}
+          >
+            <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={isMobileMenuOpen ? 'M6 18L18 6M6 6l12 12' : 'M4 6h16M4 12h16M4 18h16'} />
+            </svg>
+          </button>
           {/* University Logo */}
           <img 
             src="/university-logo.jpg" 
             alt="Woldia University Logo" 
-            className="h-12 w-12 object-contain"
+            className="h-9 w-9 flex-shrink-0 object-contain sm:h-12 sm:w-12"
           />
-          <div>
-            <h2 className="text-xl font-bold text-gray-800 tracking-tight">
+          <div className="min-w-0">
+            <h2 className="line-clamp-2 text-sm font-bold leading-tight tracking-tight text-gray-800 sm:text-base md:text-xl">
               Woldia University Property Management System
             </h2>
-            <p className="text-xs text-gray-500 mt-0.5">
+            <p className="mt-0.5 hidden text-xs text-gray-500 sm:block">
               Secure • Efficient • Transparent
             </p>
           </div>
         </div>
 
         {/* Right: Icons and User Profile */}
-        <div className="flex items-center gap-4">
+        <div className="flex flex-shrink-0 items-center gap-0.5 sm:gap-2 md:gap-4">
           {/* Notification Icon */}
           <div className="relative">
             <button
@@ -147,7 +160,7 @@ export function Header({ user }: HeaderProps) {
 
             {/* Notification Panel - Modern Design */}
             {showNotificationPanel && (
-              <div className="absolute right-0 mt-2 w-96 bg-white rounded-2xl shadow-2xl border border-gray-100 z-50 overflow-hidden animate-fade-in">
+              <div className="absolute right-0 mt-2 w-[min(24rem,calc(100vw-1.5rem))] overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-2xl z-50 animate-fade-in">
                 {/* Header with Gradient */}
                 <div className="bg-gradient-to-r from-[#1578B8] to-[#1E9FE8] p-5 sticky top-0 z-10">
                   <div className="flex items-center justify-between">
@@ -424,9 +437,9 @@ export function Header({ user }: HeaderProps) {
       {/* Notification Detail Modal */}
       {showNotificationModal && selectedNotification && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-fade-in">
-          <div className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-hidden animate-scale-in">
+          <div className="max-h-[90dvh] w-full max-w-2xl overflow-hidden rounded-2xl bg-white shadow-2xl animate-scale-in">
             {/* Modal Header */}
-            <div className="bg-gradient-to-r from-[#1578B8] to-[#1E9FE8] p-6">
+            <div className="bg-gradient-to-r from-[#1578B8] to-[#1E9FE8] p-4 sm:p-6">
               <div className="flex items-start justify-between">
                 <div className="flex items-start gap-4 flex-1">
                   {/* Icon based on type */}
@@ -445,7 +458,7 @@ export function Header({ user }: HeaderProps) {
                   </div>
                   
                   <div className="flex-1">
-                    <h2 className="text-2xl font-bold text-white mb-2">
+                    <h2 className="mb-2 break-words text-xl font-bold text-white sm:text-2xl">
                       {selectedNotification.title}
                     </h2>
                     <div className="flex items-center gap-3 text-white/80 text-sm">
@@ -483,9 +496,9 @@ export function Header({ user }: HeaderProps) {
             </div>
 
             {/* Modal Body */}
-            <div className="p-8 overflow-y-auto max-h-[calc(90vh-200px)]">
+            <div className="max-h-[calc(90dvh-180px)] overflow-y-auto p-4 sm:p-8">
               <div className="prose max-w-none">
-                <div className="bg-gray-50 rounded-xl p-6 border border-gray-200">
+                <div className="rounded-xl border border-gray-200 bg-gray-50 p-4 sm:p-6">
                   <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-3">
                     Message Details
                   </h3>
@@ -496,7 +509,7 @@ export function Header({ user }: HeaderProps) {
 
                 {/* Additional Info */}
                 {selectedNotification.relatedId && (
-                  <div className="mt-6 bg-blue-50 rounded-xl p-6 border border-blue-200">
+                  <div className="mt-6 rounded-xl border border-blue-200 bg-blue-50 p-4 sm:p-6">
                     <h3 className="text-sm font-semibold text-blue-900 uppercase tracking-wide mb-3">
                       Related Information
                     </h3>
@@ -512,16 +525,16 @@ export function Header({ user }: HeaderProps) {
             </div>
 
             {/* Modal Footer */}
-            <div className="border-t border-gray-200 p-6 bg-gray-50 flex items-center justify-end gap-3">
+            <div className="flex items-center justify-end gap-2 border-t border-gray-200 bg-gray-50 p-4 sm:gap-3 sm:p-6">
               <button
                 onClick={() => setShowNotificationModal(false)}
-                className="px-6 py-2.5 bg-gray-200 hover:bg-gray-300 text-gray-700 font-medium rounded-xl transition-all duration-200"
+                className="rounded-xl bg-gray-200 px-4 py-2.5 font-medium text-gray-700 transition-all duration-200 hover:bg-gray-300 sm:px-6"
               >
                 Close
               </button>
               <button
                 onClick={handleViewDetails}
-                className="px-6 py-2.5 bg-gradient-to-r from-[#1578B8] to-[#1E9FE8] hover:from-[#1E9FE8] hover:to-[#5BC0EB] text-white font-medium rounded-xl transition-all duration-200 shadow-lg hover:shadow-xl flex items-center gap-2"
+                className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#1578B8] to-[#1E9FE8] px-4 py-2.5 font-medium text-white shadow-lg transition-all duration-200 hover:from-[#1E9FE8] hover:to-[#5BC0EB] hover:shadow-xl sm:px-6"
               >
                 <span>View Details</span>
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

@@ -108,6 +108,8 @@
 }
 
 body {
+  min-width: 320px;
+  overflow-x: hidden;
   color: rgb(var(--foreground-rgb));
   background: linear-gradient(
       to bottom,
@@ -188,6 +190,14 @@ p, span, div, td, th, label, button {
 /* Table text visibility */
 table {
   color: #111827;
+}
+
+@media (max-width: 767px) {
+  table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
 }
 
 table th {

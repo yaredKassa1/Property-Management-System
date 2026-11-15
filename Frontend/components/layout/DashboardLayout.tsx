@@ -18,6 +18,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
   const [isChecking, setIsChecking] = useState(true);
   const [isAuthorized, setIsAuthorized] = useState(false);
   const [currentUser, setCurrentUser] = useState<User | null>(null);
+  const [isMobileNavigationOpen, setIsMobileNavigationOpen] = useState(false);
 
   useEffect(() => {
     setIsMounted(true);
@@ -79,14 +80,22 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col">
       {/* Header */}
-      <Header user={currentUser} />
+      <Header
+        user={currentUser}
+        onMenuClick={() => setIsMobileNavigationOpen((isOpen) => !isOpen)}
+        isMobileMenuOpen={isMobileNavigationOpen}
+      />
 
       {/* Optional: Sidebar + Main content wrapper */}
       <div className="flex flex-1">
-        <Sidebar user={currentUser} />
+        <Sidebar
+          user={currentUser}
+          isMobileOpen={isMobileNavigationOpen}
+          onNavigate={() => setIsMobileNavigationOpen(false)}
+        />
 
         {/* Main content area */}
-        <main className="flex-1 p-6 md:p-8 overflow-auto ml-64">
+        <main className="min-w-0 flex-1 overflow-x-hidden p-3 sm:p-6 md:p-8 md:ml-64">
           {children}
         </main>
       </div>
